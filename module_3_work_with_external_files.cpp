@@ -5,12 +5,7 @@
 
 // Получение Unicode-кода символа из UTF-8
 // Возвращает количество байтов, занимаемых символом
-int utf8_get_character(
-    const char* text,
-    int position,
-    int text_length,
-    unsigned int& character
-)
+int utf8_get_character(const char* text, int position, int text_length, unsigned int& character)
 {
     unsigned char first_byte = (unsigned char)text[position];
 
@@ -295,12 +290,7 @@ char* user_file_read_text(const char* file_path, int& text_length)
 #pragma region Функции поиска самого длинного слова
 
 // Поиск самого длинного слова в тексте
-void find_longest_word(
-    const char* file_text,
-    int text_length,
-    char* longest_word,
-    int& longest_word_length
-)
+void find_longest_word(const char* file_text, int text_length, char* longest_word, int& longest_word_length)
 {
     // Выделение памяти под текущее слово
     char* current_word = new char[text_length + 1];
@@ -394,11 +384,7 @@ void find_longest_word(
 }
 
 // Подсчёт количества вхождений самого длинного слова
-int count_longest_word_occurrences(
-    const char* file_text,
-    int text_length,
-    const char* longest_word
-)
+int count_longest_word_occurrences(const char* file_text, int text_length, const char* longest_word)
 {
     char* current_word = new char[text_length + 1];
 
@@ -479,7 +465,14 @@ int count_longest_word_occurrences(
 
 #pragma region Задание 3
 
-// Последовательность выполнения задания 3
+// Последовательное выполнение подзадачи 3.1:
+// получение пути к текстовому файлу и чтение его содержимого
+// в динамический символьный массив.
+// Поиск самого длинного слова, состоящего из английских
+// и русских букв, определение его длины и подсчёт количества
+// вхождений найденного слова в тексте без учёта регистра.
+// Вывод результатов поиска или сообщения об отсутствии слов.
+// После выполнения операций освобождается выделенная память.
 void pipeline_task3_subtask1()
 {
     char file_path[260];
